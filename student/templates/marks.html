@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Marks | StudentHub{% endblock %}
+{% block heading %}Academic Performance{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h1>Examination Results</h1>
+    <p>Track student academic performance and marks.</p>
+</div>
+
+<div class="table-card">
+
+    <div class="table-heading">
+        <h3>Student Marks Records</h3>
+
+        <input type="text"
+               class="search"
+               placeholder="🔍 Search marks..."
+               data-table-search="marksTable">
+    </div>
+
+    <div class="table-scroll">
+        <table id="marksTable">
+
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                    <th>Grade</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for m in marks %}
+                <tr>
+                    <td><strong>{{ m.student.name }}</strong></td>
+                    <td>{{ m.subject }}</td>
+                    <td>{{ m.marks }}</td>
+                    <td>{{ m.grade }}</td>
+                    <td>
+                        {% if m.marks >= 35 %}
+                            <span class="badge active">Pass</span>
+                        {% else %}
+                            <span class="badge absent">Fail</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No marks records available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

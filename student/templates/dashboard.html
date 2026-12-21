@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | StudentHub{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h1>Welcome Back! 👋</h1>
+    <p>Here is an overview of your student management system.</p>
+</div>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <div class="stat-icon">👨‍🎓</div>
+        <p>Total Students</p>
+        <h2>{{ total_students|default:"0" }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <p>Attendance Records</p>
+        <h2>{{ total_attendance|default:"0" }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <p>Marks Records</p>
+        <h2>{{ total_marks|default:"0" }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <p>Active Students</p>
+        <h2>{{ active_students|default:"0" }}</h2>
+    </div>
+
+</div>
+
+<div class="table-card">
+    <div class="table-heading">
+        <h3>Recent Attendance</h3>
+        <a href="/attendance/" class="action">View All →</a>
+    </div>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for a in recent_attendance %}
+                <tr>
+                    <td>{{ a.student.name }}</td>
+                    <td>{{ a.date }}</td>
+                    <td>
+                        <span class="badge {% if a.status == 'Present' %}present{% else %}absent{% endif %}">
+                            {{ a.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="empty">No recent attendance records.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

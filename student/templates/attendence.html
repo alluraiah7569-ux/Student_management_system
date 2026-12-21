@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Attendance | StudentHub{% endblock %}
+{% block heading %}Attendance Management{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h1>Attendance Records</h1>
+    <p>Monitor and manage student attendance.</p>
+</div>
+
+<div class="table-card">
+
+    <div class="table-heading">
+        <h3>All Attendance Records</h3>
+
+        <input type="text"
+               class="search"
+               placeholder="🔍 Search attendance..."
+               data-table-search="attendanceTable">
+    </div>
+
+    <div class="table-scroll">
+        <table id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for a in attendance %}
+                <tr>
+                    <td>{{ a.student.name }}</td>
+                    <td>{{ a.date|date:"M d, Y" }}</td>
+                    <td>
+                        {% if a.status == "Present" %}
+                            <span class="badge present">Present</span>
+                        {% else %}
+                            <span class="badge absent">{{ a.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="empty">
+                        No attendance records found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

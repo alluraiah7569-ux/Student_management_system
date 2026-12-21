@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Students | StudentHub{% endblock %}
+{% block heading %}Student Management{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h1>Student Directory</h1>
+    <p>View and manage all registered students.</p>
+</div>
+
+<div class="table-card">
+
+    <div class="table-heading">
+        <h3>Registered Students</h3>
+
+        <input type="text"
+               class="search"
+               placeholder="🔍 Search students..."
+               data-table-search="studentTable">
+    </div>
+
+    <div class="table-scroll">
+        <table id="studentTable">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>#{{ s.id }}</td>
+                    <td><strong>{{ s.name }}</strong></td>
+                    <td>{{ s.email }}</td>
+                    <td>{{ s.phone }}</td>
+                    <td>
+                        <span class="badge active">Active</span>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No students registered yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
